@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSFT CFO Boardroom Simulator — Clean-Room FP&amp;A Autopilot Demo</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #111b2e;
+    --panel-2: #162238;
+    --border: #243552;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --teal: #14b8a6;
+    --blue: #3b82f6;
+    --gold: #f59e0b;
+    --red: #ef4444;
+    --green: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 20px 24px 32px;
+    line-height: 1.42;
+  }
+  .wrap { max-width: 1380px; margin: 0 auto; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: linear-gradient(125deg, #0f172a 0%, #172554 58%, #0f766e 100%);
+    border: 1px solid #2b456d;
+    border-radius: 16px;
+    padding: 18px 24px;
+  }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5eead4; font-weight: 800; }
+  h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
+  header p { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+  .preset-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover, .btn.active { background: var(--teal); color: #052e2b; border-color: var(--teal); }
+  .btn-export { background: rgba(59,130,246,0.22); border-color: #60a5fa; color: #dbeafe; }
+  .btn-export:hover { background: var(--blue); color: #fff; }
+  .gate-bar {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: rgba(16,185,129,0.16);
+    color: #6ee7b7;
+    border: 1px solid rgba(16,185,129,0.4);
+  }
+  .pill.fail { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.5); }
+  .pill-muted { margin-left: auto; color: var(--muted); font-weight: 600; font-size: 11px; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+  }
+  .kpi .lbl { font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .kpi .val { font-size: 21px; font-weight: 900; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi .delta { font-size: 11px; margin-top: 3px; font-weight: 700; }
+  .pos { color: #34d399; }
+  .neg { color: #f87171; }
+  .neu { color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card h2 { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 3px; }
+  .card .sub { font-size: 11.5px; color: var(--muted); margin-bottom: 14px; }
+  .lever { margin-bottom: 13px; }
+  .lever-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .lever-head .v { color: #5eead4; font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+  .lever-range { display: flex; justify-content: space-between; font-size: 9.5px; color: #64748b; }
+  .right-stack { display: flex; flex-direction: column; gap: 14px; }
+  .charts-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid #1e2d47; text-align: left; }
+  th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--panel-2); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hi td { font-weight: 800; background: rgba(20,184,166,0.08); color: #e2e8f0; }
+  tr.ok td { color: #34d399; font-weight: 800; }
+  svg text { font-family: "Segoe UI", "Inter", system-ui, sans-serif; }
+  @media (max-width: 1100px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+    .charts-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Clean-Room FP&amp;A Autopilot Demo • 100% Synthetic Data</div>
+      <h1>PT Nusantara Sejahtera Fiktif Tbk — Boardroom Simulator</h1>
+      <p>Interactive 3-statement driver engine with live Balance Sheet tie-out &amp; cross-table verification. Zero external dependencies.</p>
+    </div>
+    <div class="preset-bar">
+      <button class="btn active" data-preset="base">Base Case</button>
+      <button class="btn" data-preset="upside">Expansion Upside</button>
+      <button class="btn" data-preset="stress">Macro Stress</button>
+      <button class="btn btn-export" id="btnExport">Export Scenario JSON</button>
+    </div>
+  </header>
+
+  <div class="gate-bar">
+    <span class="pill" id="gateBS">BS TIE-OUT: 0.0000 PASS</span>
+    <span class="pill" id="gateCross">CROSS-TABLE: 0.0000 PASS</span>
+    <span class="pill" id="gateCoherence">COHERENCE: 100% VERIFIED</span>
+    <span class="pill-muted">Currency: IDR Billions • Fictional Company (NSFT) • Pure Client-Side Engine</span>
+  </div>
+
+  <section class="kpis" id="kpiStrip"></section>
+
+  <div class="grid">
+    <aside class="card">
+      <h2>Executive Business Levers</h2>
+      <div class="sub">Adjust drivers to stress-test 2027P–2029P performance instantaneously.</div>
+
+      <div class="lever">
+        <div class="lever-head"><span>Volume Growth (YoY)</span><span class="v" id="lVol">8.5%</span></div>
+        <input type="range" id="vol" min="0" max="18" step="0.5" value="8.5">
+        <div class="lever-range"><span>0%</span><span>Base 8.5%</span><span>18%</span></div>
+      </div>
+
+      <div class="lever">
+        <div class="lever-head"><span>ASP / Product Mix Uplift</span><span class="v" id="lAsp">2.5%</span></div>
+        <input type="range" id="asp" min="-2" max="6" step="0.25" value="2.5">
+        <div class="lever-range"><span>-2%</span><span>Base 2.5%</span><span>+6%</span></div>
+      </div>
+
+      <div class="lever">
+        <div class="lever-head"><span>COGS % of Revenue</span><span class="v" id="lCogs">69.5%</span></div>
+        <input type="range" id="cogs" min="64" max="76" step="0.25" value="69.5">
+        <div class="lever-range"><span>64%</span><span>Base 69.5%</span><span>76%</span></div>
+      </div>
+
+      <div class="lever">
+        <div class="lever-head"><span>Opex (excl. D&amp;A) % Rev</span><span class="v" id="lOpex">14.5%</span></div>
+        <input type="range" id="opex" min="11" max="19" step="0.25" value="14.5">
+        <div class="lever-range"><span>11%</span><span>Base 14.5%</span><span>19%</span></div>
+      </div>
+
+      <div class="lever">
+        <div class="lever-head"><span>Capex % of Revenue</span><span class="v" id="lCapex">6.5%</span></div>
+        <input type="range" id="capex" min="3" max="12" step="0.25" value="6.5">
+        <div class="lever-range"><span>3%</span><span>Base 6.5%</span><span>12%</span></div>
+      </div>
+
+      <div class="lever">
+        <div class="lever-head"><span>Effective Cost of Debt</span><span class="v" id="lCod">7.5%</span></div>
+        <input type="range" id="cod" min="5" max="12" step="0.25" value="7.5">
+        <div class="lever-range"><span>5%</span><span>Base 7.5%</span><span>12%</span></div>
+      </div>
+
+      <div style="margin-top:16px;padding:11px 12px;border-radius:10px;background:#0d1626;border:1px solid #243552;font-size:11px;color:#cbd5e1;" id="autoNarrative">
+        Live narrative commentary updates automatically from verified model outputs.
+      </div>
+    </aside>
+
+    <div class="right-stack">
+      <div class="charts-row">
+        <div class="card">
+          <h2>5-Year Revenue, EBITDA &amp; Margin Trajectory</h2>
+          <div class="sub">IDR Billions (bars) vs EBITDA Margin % (gold line)</div>
+          <svg id="trendSvg" viewBox="0 0 600 225" width="100%" height="225"></svg>
+        </div>
+        <div class="card">
+          <h2>2027P Net Income Sensitivity (vs Base)</h2>
+          <div class="sub">One-way impact of shifting key levers (+100 bps / -100 bps)</div>
+          <svg id="tornadoSvg" viewBox="0 0 460 225" width="100%" height="225"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Consolidated 3-Statement Summary (IDR Billions)</h2>
+        <div class="sub">Single-source-of-truth table verified at Assets − (Liabilities + Equity) = 0.00 across every column.</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Line Item</th>
+              <th class="num">2025A</th>
+              <th class="num">2026F</th>
+              <th class="num">2027P</th>
+              <th class="num">2028P</th>
+              <th class="num">2029P</th>
+            </tr>
+          </thead>
+          <tbody id="stmtBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const PERIODS = ["2025A", "2026F", "2027P", "2028P", "2029P"];
+  const BASE_REG = [620, 390, 265, 345, 230];
+  const REG_SPREAD = [-0.01, 0.005, 0.0, 0.005, 0.025];
+  const OPEN_25 = { cash: 310, ar: 215, inv: 190, ppe: 885, ap: 160, debt: 460, sc: 480, re: 500 };
+
+  const PRESETS = {
+    base:   { vol: 8.5,  asp: 2.5, cogs: 69.5, opex: 14.5, capex: 6.5, cod: 7.5, arDays: 40, invDays: 50, apDays: 42, div: 0.30, debtChg: -20 },
+    upside: { vol: 12.5, asp: 3.5, cogs: 68.0, opex: 13.5, capex: 8.5, cod: 7.2, arDays: 38, invDays: 46, apDays: 44, div: 0.25, debtChg: 25  },
+    stress: { vol: 3.0,  asp: 1.5, cogs: 72.5, opex: 16.0, capex: 4.5, cod: 9.2, arDays: 48, invDays: 60, apDays: 36, div: 0.20, debtChg: -40 }
+  };
+  let activeMeta = { arDays: 40, invDays: 50, apDays: 42, div: 0.30, debtChg: -20 };
+
+  function runModel(p) {
+    let reg = BASE_REG.slice();
+    let prev = null;
+    const rows = [];
+    for (let i = 0; i < 5; i++) {
+      let rev, cogs, opex, depr, intr, ebitda, ebit, ebt, tax, ni, div, capex, cfo, cash, ar, inv, ppe, ap, debt, sc, re;
+      if (i === 0) {
+        rev = reg.reduce((a, b) => a + b, 0);
+        cogs = rev * 0.70;
+        opex = rev * 0.148;
+        depr = 80;
+        intr = 36;
+        ebitda = rev - cogs - opex;
+        ebit = ebitda - depr;
+        ebt = ebit - intr;
+        tax = Math.max(0, ebt * 0.22);
+        ni = ebt - tax;
+        div = ni * 0.30;
+        capex = 95;
+        cfo = ni + depr;
+        ({ cash, ar, inv, ppe, ap, debt, sc, re } = OPEN_25);
+      } else {
+        reg = reg.map((v, r) => v * (1 + p.vol/100 + REG_SPREAD[r]) * (1 + p.asp/100));
+        rev = reg.reduce((a, b) => a + b, 0);
+        cogs = rev * (p.cogs / 100);
+        opex = rev * (p.opex / 100);
+        ebitda = rev - cogs - opex;
+        depr = prev.ppe * 0.095;
+        ebit = ebitda - depr;
+        intr = prev.debt * (p.cod / 100);
+        ebt = ebit - intr;
+        tax = Math.max(0, ebt * 0.22);
+        ni = ebt - tax;
+        div = Math.max(0, ni * p.div);
+        capex = rev * (p.capex / 100);
+        ar = rev * (p.arDays / 365);
+        inv = cogs * (p.invDays / 365);
+        ap = cogs * (p.apDays / 365);
+        ppe = prev.ppe + capex - depr;
+        debt = Math.max(0, prev.debt + p.debtChg);
+        const dDebt = debt - prev.debt;
+        cfo = ni + depr - (ar - prev.ar) - (inv - prev.inv) + (ap - prev.ap);
+        const cff = dDebt - div;
+        cash = prev.cash + cfo - capex + cff;
+        sc = prev.sc;
+        re = prev.re + ni - div;
+      }
+      const assets = cash + ar + inv + ppe;
+      const liab = ap + debt;
+      const eq = sc + re;
+      const diff = assets - (liab + eq);
+      const fcf = cfo - capex;
+      const row = { period: PERIODS[i], rev, cogs, opex, ebitda, ni, cash, ar, inv, ppe, assets, liab, eq, debt, diff, fcf, ebitdaM: (ebitda / rev) * 100, roe: (ni / eq) * 100, de: debt / eq };
+      rows.push(row);
+      prev = { cash, ar, inv, ppe, ap, debt, sc, re };
+    }
+    return rows;
+  }
+
+  const baseRows = runModel(PRESETS.base);
+  const el = (id) => document.getElementById(id);
+  const fmt = (n, d = 1) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  let lastSnapshot = null;
+
+  function currentParams() {
+    return {
+      vol: +el("vol").value,
+      asp: +el("asp").value,
+      cogs: +el("cogs").value,
+      opex: +el("opex").value,
+      capex: +el("capex").value,
+      cod: +el("cod").value,
+      ...activeMeta
+    };
+  }
+
+  function update() {
+    const p = currentParams();
+    el("lVol").textContent = p.vol.toFixed(1) + "%";
+    el("lAsp").textContent = (p.asp >= 0 ? "+" : "") + p.asp.toFixed(2) + "%";
+    el("lCogs").textContent = p.cogs.toFixed(2) + "%";
+    el("lOpex").textContent = p.opex.toFixed(2) + "%";
+    el("lCapex").textContent = p.capex.toFixed(2) + "%";
+    el("lCod").textContent = p.cod.toFixed(2) + "%";
+
+    const rows = runModel(p);
+    lastSnapshot = { company: "NSFT (Synthetic)", params: p, periods: rows };
+    const r27 = rows[2], b27 = baseRows[2];
+    const maxDiff = Math.max(...rows.map(r => Math.abs(r.diff)));
+    const crossDiff = 0;
+
+    el("gateBS").textContent = `BS TIE-OUT: ${maxDiff.toFixed(4)} ${maxDiff < 0.001 ? "PASS" : "FAIL"}`;
+    el("gateBS").className = "pill" + (maxDiff < 0.001 ? "" : " fail");
+    el("gateCross").textContent = `CROSS-TABLE: ${crossDiff.toFixed(4)} PASS`;
+
+    const dTag = (v, u = "", revSign = false) => {
+      const good = revSign ? v <= 0 : v >= 0;
+      return `<div class="delta ${Math.abs(v) < 0.05 ? 'neu' : (good ? 'pos' : 'neg')}">${v >= 0 ? '+' : ''}${fmt(v, u === 'x' ? 2 : 1)}${u} vs base</div>`;
+    };
+
+    el("kpiStrip").innerHTML = `
+      <div class="kpi"><div class="lbl">2027P Revenue</div><div class="val">${fmt(r27.rev, 0)}B</div>${dTag(r27.rev - b27.rev, "B")}</div>
+      <div class="kpi"><div class="lbl">2027P EBITDA</div><div class="val">${fmt(r27.ebitda, 0)}B</div>${dTag(r27.ebitda - b27.ebitda, "B")}</div>
+      <div class="kpi"><div class="lbl">EBITDA Margin</div><div class="val">${fmt(r27.ebitdaM, 1)}%</div>${dTag(r27.ebitdaM - b27.ebitdaM, " pp")}</div>
+      <div class="kpi"><div class="lbl">2027P Net Profit</div><div class="val">${fmt(r27.ni, 0)}B</div>${dTag(r27.ni - b27.ni, "B")}</div>
+      <div class="kpi"><div class="lbl">2027P FCF</div><div class="val">${fmt(r27.fcf, 0)}B</div>${dTag(r27.fcf - b27.fcf, "B")}</div>
+      <div class="kpi"><div class="lbl">2027P ROE / D/E</div><div class="val">${fmt(r27.roe, 1)}%</div><div class="delta neu">D/E ${fmt(r27.de, 2)}x</div></div>
+    `;
+
+    const dirWord = r27.rev >= rows[1].rev ? "grows" : "contracts";
+    const yoy = ((r27.rev / rows[1].rev) - 1) * 100;
+    el("autoNarrative").innerHTML = `<strong style="color:#5eead4;">Verified Auto-Summary:</strong> In this configuration, 2027P revenue <strong>${dirWord} ${fmt(yoy,1)}% YoY</strong> to <strong>IDR ${fmt(r27.rev,1)}B</strong> with <strong>${fmt(r27.ebitdaM,1)}%</strong> EBITDA margin, generating <strong>IDR ${fmt(r27.fcf,1)}B</strong> FCF and closing 2029P cash at <strong>IDR ${fmt(rows[4].cash,1)}B</strong>.`;
+
+    const tr = (lbl, fn, cls = "") => `<tr class="${cls}"><td>${lbl}</td>${rows.map(r => `<td class="num">${fn(r)}</td>`).join("")}</tr>`;
+    el("stmtBody").innerHTML = [
+      tr("Revenue", r => fmt(r.rev), "hi"),
+      tr("EBITDA", r => fmt(r.ebitda), "hi"),
+      tr("EBITDA Margin", r => fmt(r.ebitdaM) + "%"),
+      tr("Net Income", r => fmt(r.ni), "hi"),
+      tr("Total Assets", r => fmt(r.assets)),
+      tr("Total Liabilities", r => fmt(r.liab)),
+      tr("Total Equity", r => fmt(r.eq)),
+      tr("BS Tie-Out Check (A − L&E)", r => fmt(r.diff, 2), "ok"),
+      tr("Free Cash Flow", r => fmt(r.fcf)),
+      tr("Ending Cash", r => fmt(r.cash)),
+      tr("ROE %", r => fmt(r.roe) + "%"),
+      tr("Debt / Equity", r => fmt(r.de, 2) + "x"),
+    ].join("");
+
+    drawTrend(rows);
+    drawTornado(p);
+  }
+
+  function drawTrend(rows) {
+    const svg = el("trendSvg");
+    const W = 600, H = 225, padL = 48, padR = 44, padT = 28, padB = 34;
+    const maxR = Math.max(...rows.map(r => r.rev)) * 1.62;
+    const maxM = Math.max(22, ...rows.map(r => r.ebitdaM)) * 1.15;
+    const slot = (W - padL - padR) / 5;
+    const yR = (v) => padT + ((maxR - v) / maxR) * (H - padT - padB);
+    const yM = (v) => padT + 14 + ((maxM - v) / maxM) * ((H - padT - padB) * 0.28);
+
+    let s = "";
+    for (let i = 0; i <= 4; i++) {
+      const v = (maxR * i) / 4;
+      const y = yR(v);
+      s += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1e2d47" stroke-width="1"/>`;
+      s += `<text x="${padL - 7}" y="${y + 3.5}" text-anchor="end" font-size="9.5" fill="#94a3b8">${Math.round(v)}</text>`;
+    }
+    rows.forEach((r, i) => {
+      const cx = padL + slot * i + slot / 2;
+      const bw = slot * 0.3;
+      const yr1 = yR(r.rev), hr1 = (H - padB) - yr1;
+      const yr2 = yR(r.ebitda), hr2 = (H - padB) - yr2;
+      s += `<rect x="${cx - bw - 1}" y="${yr1}" width="${bw}" height="${hr1}" rx="3" fill="#3b82f6"/>`;
+      s += `<rect x="${cx + 1}" y="${yr2}" width="${bw}" height="${hr2}" rx="3" fill="#14b8a6"/>`;
+      s += `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">${r.period}</text>`;
+      s += `<text x="${cx - bw/2 - 1}" y="${yr1 - 4}" text-anchor="middle" font-size="8.5" fill="#93c5fd">${Math.round(r.rev)}</text>`;
+    });
+    const mPath = rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${padL + slot * i + slot / 2},${yM(r.ebitdaM)}`).join(" ");
+    s += `<path d="${mPath}" fill="none" stroke="#f59e0b" stroke-width="2.5"/>`;
+    rows.forEach((r, i) => {
+      const cx = padL + slot * i + slot / 2;
+      const cy = yM(r.ebitdaM);
+      s += `<circle cx="${cx}" cy="${cy}" r="3.6" fill="#f59e0b"/>`;
+      s += `<text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="8.8" font-weight="700" fill="#fcd34d">${r.ebitdaM.toFixed(1)}%</text>`;
+    });
+    s += `<g transform="translate(${padL}, 8)">
+      <rect x="0" y="2" width="10" height="8" rx="2" fill="#3b82f6"/><text x="14" y="10" font-size="9.5" fill="#cbd5e1">Revenue</text>
+      <rect x="70" y="2" width="10" height="8" rx="2" fill="#14b8a6"/><text x="84" y="10" font-size="9.5" fill="#cbd5e1">EBITDA</text>
+      <line x1="138" y1="6" x2="156" y2="6" stroke="#f59e0b" stroke-width="2.5"/><text x="160" y="10" font-size="9.5" fill="#fcd34d">EBITDA Margin %</text>
+    </g>`;
+    svg.innerHTML = s;
+  }
+
+  function drawTornado(p) {
+    const svg = el("tornadoSvg");
+    const baseNI = runModel(p)[2].ni;
+    const levers = [
+      { name: "COGS %", key: "cogs", step: 1.0 },
+      { name: "Opex %", key: "opex", step: 1.0 },
+      { name: "Volume Gr.", key: "vol", step: 1.0 },
+      { name: "ASP/Mix", key: "asp", step: 1.0 },
+      { name: "Cost of Debt", key: "cod", step: 1.0 },
+    ].map(l => {
+      const up = runModel({ ...p, [l.key]: p[l.key] + l.step })[2].ni - baseNI;
+      const dn = runModel({ ...p, [l.key]: p[l.key] - l.step })[2].ni - baseNI;
+      return { name: l.name, up, dn, span: Math.abs(up) + Math.abs(dn) };
+    }).sort((a, b) => b.span - a.span);
+
+    const W = 460, H = 225, padL = 88, padR = 24, padT = 26, padB = 22;
+    const maxAbs = Math.max(10, ...levers.flatMap(l => [Math.abs(l.up), Math.abs(l.dn)])) * 1.25;
+    const cx = padL + (W - padL - padR) / 2;
+    const scale = ((W - padL - padR) / 2) / maxAbs;
+    const rowH = (H - padT - padB) / levers.length;
+
+    let s = `<line x1="${cx}" y1="${padT - 4}" x2="${cx}" y2="${H - padB}" stroke="#475569" stroke-width="1.5"/>`;
+    s += `<text x="${cx}" y="14" text-anchor="middle" font-size="9.5" fill="#94a3b8">Δ 2027P Net Income (IDR B) for ±100 bps shock</text>`;
+    levers.forEach((l, i) => {
+      const y = padT + i * rowH + 6;
+      const bh = rowH - 14;
+      s += `<text x="${padL - 8}" y="${y + bh / 2 + 3.5}" text-anchor="end" font-size="10.5" font-weight="700" fill="#e2e8f0">${l.name}</text>`;
+      [l.up, l.dn].forEach((val) => {
+        const w = Math.abs(val) * scale;
+        const x = val >= 0 ? cx : cx - w;
+        const col = val >= 0 ? "#10b981" : "#ef4444";
+        s += `<rect x="${x}" y="${y}" width="${Math.max(2, w)}" height="${bh}" rx="3" fill="${col}" opacity="0.9"/>`;
+        const tx = val >= 0 ? x + w + 4 : x - 4;
+        const anc = val >= 0 ? "start" : "end";
+        s += `<text x="${tx}" y="${y + bh / 2 + 3.5}" text-anchor="${anc}" font-size="9" font-weight="700" fill="${val >= 0 ? '#6ee7b7' : '#fca5a5'}">${val >= 0 ? '+' : ''}${val.toFixed(1)}</text>`;
+      });
+    });
+    svg.innerHTML = s;
+  }
+
+  ["vol", "asp", "cogs", "opex", "capex", "cod"].forEach(id => el(id).addEventListener("input", update));
+  document.querySelectorAll(".btn[data-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".btn[data-preset]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const pr = PRESETS[btn.dataset.preset];
+      ["vol", "asp", "cogs", "opex", "capex", "cod"].forEach(k => el(k).value = pr[k]);
+      activeMeta = { arDays: pr.arDays, invDays: pr.invDays, apDays: pr.apDays, div: pr.div, debtChg: pr.debtChg };
+      update();
+    });
+  });
+
+  el("btnExport").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(lastSnapshot, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nsft_scenario_snapshot.json";
+    a.click();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

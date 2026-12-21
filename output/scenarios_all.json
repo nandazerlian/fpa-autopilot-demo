@@ -1,0 +1,1200 @@
+{
+  "company": "PT Nusantara Sejahtera Fiktif Tbk (NSFT)",
+  "currency": "IDR Billions",
+  "focus_period": "2027P",
+  "scenarios": {
+    "Base_Case": {
+      "company": "PT Nusantara Sejahtera Fiktif Tbk (NSFT)",
+      "currency": "IDR Billions",
+      "disclaimer": "100% synthetic demonstration data for engineering & portfolio showcase.",
+      "scenario": "Base_Case",
+      "description": "Steady organic cold-chain expansion across Java & outer islands with disciplined margin execution.",
+      "params": {
+        "name": "Base_Case",
+        "description": "Steady organic cold-chain expansion across Java & outer islands with disciplined margin execution.",
+        "volume_growth": 0.085,
+        "asp_mix_growth": 0.025,
+        "cogs_pct_rev": 0.695,
+        "opex_pct_rev": 0.145,
+        "depr_pct_beg_ppe": 0.095,
+        "capex_pct_rev": 0.065,
+        "cost_of_debt": 0.075,
+        "tax_rate": 0.22,
+        "dividend_payout": 0.3,
+        "ar_days": 40.0,
+        "inv_days": 50.0,
+        "ap_days": 42.0,
+        "annual_debt_draw_net": -20.0
+      },
+      "periods": [
+        "2025A",
+        "2026F",
+        "2027P",
+        "2028P",
+        "2029P"
+      ],
+      "regions": [
+        "Jabodetabek",
+        "Jawa Barat",
+        "Jawa Tengah",
+        "Jawa Timur",
+        "Luar Jawa"
+      ],
+      "regional_sales": {
+        "Jabodetabek": [
+          620.0,
+          683.1625,
+          752.7597,
+          829.4471,
+          913.947
+        ],
+        "Jawa Barat": [
+          390.0,
+          435.7275,
+          486.8165,
+          543.8957,
+          607.6675
+        ],
+        "Jawa Tengah": [
+          265.0,
+          294.7131,
+          327.7578,
+          364.5076,
+          405.378
+        ],
+        "Jawa Timur": [
+          345.0,
+          385.4512,
+          430.6454,
+          481.1386,
+          537.5521
+        ],
+        "Luar Jawa": [
+          230.0,
+          261.6825,
+          297.7293,
+          338.7415,
+          385.4031
+        ]
+      },
+      "income_statement": [
+        {
+          "revenue": 1850.0,
+          "cogs": 1295.0,
+          "gross_profit": 555.0,
+          "opex": 273.8,
+          "ebitda": 281.2,
+          "depreciation": 80.0,
+          "ebit": 201.2,
+          "interest": 36.0,
+          "ebt": 165.2,
+          "tax": 36.344,
+          "net_income": 128.856
+        },
+        {
+          "revenue": 2060.7369,
+          "cogs": 1432.2121,
+          "gross_profit": 628.5247,
+          "opex": 298.8068,
+          "ebitda": 329.7179,
+          "depreciation": 84.075,
+          "ebit": 245.6429,
+          "interest": 34.5,
+          "ebt": 211.1429,
+          "tax": 46.4514,
+          "net_income": 164.6915
+        },
+        {
+          "revenue": 2295.7087,
+          "cogs": 1595.5175,
+          "gross_profit": 700.1911,
+          "opex": 332.8778,
+          "ebitda": 367.3134,
+          "depreciation": 88.8129,
+          "ebit": 278.5005,
+          "interest": 33.0,
+          "ebt": 245.5005,
+          "tax": 54.0101,
+          "net_income": 191.4904
+        },
+        {
+          "revenue": 2557.7306,
+          "cogs": 1777.6227,
+          "gross_profit": 780.1078,
+          "opex": 370.8709,
+          "ebitda": 409.2369,
+          "depreciation": 94.5517,
+          "ebit": 314.6852,
+          "interest": 31.5,
+          "ebt": 283.1852,
+          "tax": 62.3007,
+          "net_income": 220.8845
+        },
+        {
+          "revenue": 2849.9478,
+          "cogs": 1980.7137,
+          "gross_profit": 869.2341,
+          "opex": 413.2424,
+          "ebitda": 455.9916,
+          "depreciation": 101.3633,
+          "ebit": 354.6284,
+          "interest": 30.0,
+          "ebt": 324.6284,
+          "tax": 71.4182,
+          "net_income": 253.2101
+        }
+      ],
+      "balance_sheet": [
+        {
+          "cash": 310.0,
+          "ar": 215.0,
+          "inventory": 190.0,
+          "current_assets": 715.0,
+          "net_ppe": 885.0,
+          "total_assets": 1600.0,
+          "ap": 160.0,
+          "debt": 460.0,
+          "total_liabilities": 620.0,
+          "share_capital": 480.0,
+          "retained_earnings": 500.0,
+          "total_equity": 980.0,
+          "total_liab_and_equity": 1600.0,
+          "bs_check_diff": 0.0
+        },
+        {
+          "cash": 343.186,
+          "ar": 225.8342,
+          "inventory": 196.1934,
+          "current_assets": 765.2136,
+          "net_ppe": 934.8729,
+          "total_assets": 1700.0865,
+          "ap": 164.8025,
+          "debt": 440.0,
+          "total_liabilities": 604.8025,
+          "share_capital": 480.0,
+          "retained_earnings": 615.284,
+          "total_equity": 1095.284,
+          "total_liab_and_equity": 1700.0865,
+          "bs_check_diff": 0.0
+        },
+        {
+          "cash": 367.4915,
+          "ar": 251.5845,
+          "inventory": 218.564,
+          "current_assets": 837.64,
+          "net_ppe": 995.281,
+          "total_assets": 1832.921,
+          "ap": 183.5938,
+          "debt": 420.0,
+          "total_liabilities": 603.5938,
+          "share_capital": 480.0,
+          "retained_earnings": 749.3273,
+          "total_equity": 1229.3273,
+          "total_liab_and_equity": 1832.921,
+          "bs_check_diff": -0.0
+        },
+        {
+          "cash": 397.7037,
+          "ar": 280.2992,
+          "inventory": 243.51,
+          "current_assets": 921.5129,
+          "net_ppe": 1066.9818,
+          "total_assets": 1988.4947,
+          "ap": 204.5484,
+          "debt": 400.0,
+          "total_liabilities": 604.5484,
+          "share_capital": 480.0,
+          "retained_earnings": 903.9464,
+          "total_equity": 1383.9464,
+          "total_liab_and_equity": 1988.4948,
+          "bs_check_diff": -0.0001
+        },
+        {
+          "cash": 434.5923,
+          "ar": 312.323,
+          "inventory": 271.3306,
+          "current_assets": 1018.246,
+          "net_ppe": 1150.8651,
+          "total_assets": 2169.1111,
+          "ap": 227.9177,
+          "debt": 380.0,
+          "total_liabilities": 607.9177,
+          "share_capital": 480.0,
+          "retained_earnings": 1081.1935,
+          "total_equity": 1561.1935,
+          "total_liab_and_equity": 2169.1112,
+          "bs_check_diff": -0.0001
+        }
+      ],
+      "cash_flow": [
+        {
+          "net_income": 128.856,
+          "depreciation": 80.0,
+          "delta_ar": 0.0,
+          "delta_inventory": 0.0,
+          "delta_ap": 0.0,
+          "cfo": 208.856,
+          "capex": -95.0,
+          "cfi": -95.0,
+          "net_debt_change": 0.0,
+          "dividends": -38.6568,
+          "cff": -38.6568,
+          "net_cash_change": 75.1992,
+          "ending_cash": 310.0
+        },
+        {
+          "net_income": 164.6915,
+          "depreciation": 84.075,
+          "delta_ar": -10.8342,
+          "delta_inventory": -6.1934,
+          "delta_ap": 4.8025,
+          "cfo": 236.5413,
+          "capex": -133.9479,
+          "cfi": -133.9479,
+          "net_debt_change": -20.0,
+          "dividends": -49.4074,
+          "cff": -69.4074,
+          "net_cash_change": 33.186,
+          "ending_cash": 343.186
+        },
+        {
+          "net_income": 191.4904,
+          "depreciation": 88.8129,
+          "delta_ar": -25.7503,
+          "delta_inventory": -22.3706,
+          "delta_ap": 18.7913,
+          "cfo": 250.9736,
+          "capex": -149.2211,
+          "cfi": -149.2211,
+          "net_debt_change": -20.0,
+          "dividends": -57.4471,
+          "cff": -77.4471,
+          "net_cash_change": 24.3055,
+          "ending_cash": 367.4915
+        },
+        {
+          "net_income": 220.8845,
+          "depreciation": 94.5517,
+          "delta_ar": -28.7147,
+          "delta_inventory": -24.946,
+          "delta_ap": 20.9546,
+          "cfo": 282.73,
+          "capex": -166.2525,
+          "cfi": -166.2525,
+          "net_debt_change": -20.0,
+          "dividends": -66.2653,
+          "cff": -86.2653,
+          "net_cash_change": 30.2122,
+          "ending_cash": 397.7037
+        },
+        {
+          "net_income": 253.2101,
+          "depreciation": 101.3633,
+          "delta_ar": -32.0238,
+          "delta_inventory": -27.8206,
+          "delta_ap": 23.3693,
+          "cfo": 318.0983,
+          "capex": -185.2466,
+          "cfi": -185.2466,
+          "net_debt_change": -20.0,
+          "dividends": -75.963,
+          "cff": -95.963,
+          "net_cash_change": 36.8886,
+          "ending_cash": 434.5923
+        }
+      ],
+      "kpis": [
+        {
+          "rev_yoy_pct": 0.0,
+          "gross_margin_pct": 30.0,
+          "ebitda_margin_pct": 15.2,
+          "net_margin_pct": 6.97,
+          "roe_pct": 13.15,
+          "debt_to_equity": 0.469,
+          "free_cash_flow": 113.856
+        },
+        {
+          "rev_yoy_pct": 11.39,
+          "gross_margin_pct": 30.5,
+          "ebitda_margin_pct": 16.0,
+          "net_margin_pct": 7.99,
+          "roe_pct": 15.04,
+          "debt_to_equity": 0.402,
+          "free_cash_flow": 102.5934
+        },
+        {
+          "rev_yoy_pct": 11.4,
+          "gross_margin_pct": 30.5,
+          "ebitda_margin_pct": 16.0,
+          "net_margin_pct": 8.34,
+          "roe_pct": 15.58,
+          "debt_to_equity": 0.342,
+          "free_cash_flow": 101.7525
+        },
+        {
+          "rev_yoy_pct": 11.41,
+          "gross_margin_pct": 30.5,
+          "ebitda_margin_pct": 16.0,
+          "net_margin_pct": 8.64,
+          "roe_pct": 15.96,
+          "debt_to_equity": 0.289,
+          "free_cash_flow": 116.4775
+        },
+        {
+          "rev_yoy_pct": 11.42,
+          "gross_margin_pct": 30.5,
+          "ebitda_margin_pct": 16.0,
+          "net_margin_pct": 8.88,
+          "roe_pct": 16.22,
+          "debt_to_equity": 0.243,
+          "free_cash_flow": 132.8517
+        }
+      ],
+      "audit": {
+        "bs_max_diff": 0.0001,
+        "cross_table_max_diff": 0.0001,
+        "status": "PASS"
+      }
+    },
+    "Expansion_Upside": {
+      "company": "PT Nusantara Sejahtera Fiktif Tbk (NSFT)",
+      "currency": "IDR Billions",
+      "disclaimer": "100% synthetic demonstration data for engineering & portfolio showcase.",
+      "scenario": "Expansion_Upside",
+      "description": "Faster outer-island hub rollout, premium mix shift, and operating leverage on fulfillment costs.",
+      "params": {
+        "name": "Expansion_Upside",
+        "description": "Faster outer-island hub rollout, premium mix shift, and operating leverage on fulfillment costs.",
+        "volume_growth": 0.125,
+        "asp_mix_growth": 0.035,
+        "cogs_pct_rev": 0.68,
+        "opex_pct_rev": 0.135,
+        "depr_pct_beg_ppe": 0.095,
+        "capex_pct_rev": 0.085,
+        "cost_of_debt": 0.072,
+        "tax_rate": 0.22,
+        "dividend_payout": 0.25,
+        "ar_days": 38.0,
+        "inv_days": 46.0,
+        "ap_days": 44.0,
+        "annual_debt_draw_net": 25.0
+      },
+      "periods": [
+        "2025A",
+        "2026F",
+        "2027P",
+        "2028P",
+        "2029P"
+      ],
+      "regions": [
+        "Jabodetabek",
+        "Jawa Barat",
+        "Jawa Tengah",
+        "Jawa Timur",
+        "Luar Jawa"
+      ],
+      "regional_sales": {
+        "Jabodetabek": [
+          620.0,
+          715.4955,
+          825.6997,
+          952.8781,
+          1099.6451
+        ],
+        "Jawa Barat": [
+          390.0,
+          456.1245,
+          533.4604,
+          623.9086,
+          729.6923
+        ],
+        "Jawa Tengah": [
+          265.0,
+          308.5594,
+          359.2789,
+          418.3354,
+          487.0993
+        ],
+        "Jawa Timur": [
+          345.0,
+          403.4947,
+          471.9072,
+          551.9191,
+          645.497
+        ],
+        "Luar Jawa": [
+          230.0,
+          273.7575,
+          325.8399,
+          387.8309,
+          461.6157
+        ]
+      },
+      "income_statement": [
+        {
+          "revenue": 1850.0,
+          "cogs": 1295.0,
+          "gross_profit": 555.0,
+          "opex": 273.8,
+          "ebitda": 281.2,
+          "depreciation": 80.0,
+          "ebit": 201.2,
+          "interest": 36.0,
+          "ebt": 165.2,
+          "tax": 36.344,
+          "net_income": 128.856
+        },
+        {
+          "revenue": 2157.4316,
+          "cogs": 1467.0535,
+          "gross_profit": 690.3781,
+          "opex": 291.2533,
+          "ebitda": 399.1249,
+          "depreciation": 84.075,
+          "ebit": 315.0499,
+          "interest": 33.12,
+          "ebt": 281.9299,
+          "tax": 62.0246,
+          "net_income": 219.9053
+        },
+        {
+          "revenue": 2516.186,
+          "cogs": 1711.0065,
+          "gross_profit": 805.1795,
+          "opex": 339.6851,
+          "ebitda": 465.4944,
+          "depreciation": 93.5091,
+          "ebit": 371.9853,
+          "interest": 34.92,
+          "ebt": 337.0653,
+          "tax": 74.1544,
+          "net_income": 262.9109
+        },
+        {
+          "revenue": 2934.8721,
+          "cogs": 1995.713,
+          "gross_profit": 939.1591,
+          "opex": 396.2077,
+          "ebitda": 542.9513,
+          "depreciation": 104.944,
+          "ebit": 438.0074,
+          "interest": 36.72,
+          "ebt": 401.2874,
+          "tax": 88.2832,
+          "net_income": 313.0041
+        },
+        {
+          "revenue": 3423.5494,
+          "cogs": 2328.0136,
+          "gross_profit": 1095.5358,
+          "opex": 462.1792,
+          "ebitda": 633.3566,
+          "depreciation": 118.6734,
+          "ebit": 514.6833,
+          "interest": 38.52,
+          "ebt": 476.1633,
+          "tax": 104.7559,
+          "net_income": 371.4073
+        }
+      ],
+      "balance_sheet": [
+        {
+          "cash": 310.0,
+          "ar": 215.0,
+          "inventory": 190.0,
+          "current_assets": 715.0,
+          "net_ppe": 885.0,
+          "total_assets": 1600.0,
+          "ap": 160.0,
+          "debt": 460.0,
+          "total_liabilities": 620.0,
+          "share_capital": 480.0,
+          "retained_earnings": 500.0,
+          "total_equity": 980.0,
+          "total_liab_and_equity": 1600.0,
+          "bs_check_diff": 0.0
+        },
+        {
+          "cash": 412.9743,
+          "ar": 224.6093,
+          "inventory": 184.8889,
+          "current_assets": 822.4726,
+          "net_ppe": 984.3067,
+          "total_assets": 1806.7792,
+          "ap": 176.8503,
+          "debt": 485.0,
+          "total_liabilities": 661.8503,
+          "share_capital": 480.0,
+          "retained_earnings": 664.929,
+          "total_equity": 1144.929,
+          "total_liab_and_equity": 1806.7792,
+          "bs_check_diff": -0.0
+        },
+        {
+          "cash": 476.1042,
+          "ar": 261.9591,
+          "inventory": 215.6337,
+          "current_assets": 953.697,
+          "net_ppe": 1104.6734,
+          "total_assets": 2058.3704,
+          "ap": 206.2583,
+          "debt": 510.0,
+          "total_liabilities": 716.2583,
+          "share_capital": 480.0,
+          "retained_earnings": 862.1122,
+          "total_equity": 1342.1122,
+          "total_liab_and_equity": 2058.3705,
+          "bs_check_diff": -0.0001
+        },
+        {
+          "cash": 546.1879,
+          "ar": 305.5483,
+          "inventory": 251.5145,
+          "current_assets": 1103.2508,
+          "net_ppe": 1249.1936,
+          "total_assets": 2352.4443,
+          "ap": 240.5791,
+          "debt": 535.0,
+          "total_liabilities": 775.5791,
+          "share_capital": 480.0,
+          "retained_earnings": 1096.8653,
+          "total_equity": 1576.8653,
+          "total_liab_and_equity": 2352.4444,
+          "bs_check_diff": -0.0001
+        },
+        {
+          "cash": 624.7182,
+          "ar": 356.4243,
+          "inventory": 293.3935,
+          "current_assets": 1274.5361,
+          "net_ppe": 1421.5219,
+          "total_assets": 2696.058,
+          "ap": 280.6373,
+          "debt": 560.0,
+          "total_liabilities": 840.6373,
+          "share_capital": 480.0,
+          "retained_earnings": 1375.4208,
+          "total_equity": 1855.4208,
+          "total_liab_and_equity": 2696.0581,
+          "bs_check_diff": -0.0001
+        }
+      ],
+      "cash_flow": [
+        {
+          "net_income": 128.856,
+          "depreciation": 80.0,
+          "delta_ar": 0.0,
+          "delta_inventory": 0.0,
+          "delta_ap": 0.0,
+          "cfo": 208.856,
+          "capex": -95.0,
+          "cfi": -95.0,
+          "net_debt_change": 0.0,
+          "dividends": -38.6568,
+          "cff": -38.6568,
+          "net_cash_change": 75.1992,
+          "ending_cash": 310.0
+        },
+        {
+          "net_income": 219.9053,
+          "depreciation": 84.075,
+          "delta_ar": -9.6093,
+          "delta_inventory": 5.1111,
+          "delta_ap": 16.8503,
+          "cfo": 316.3323,
+          "capex": -183.3817,
+          "cfi": -183.3817,
+          "net_debt_change": 25.0,
+          "dividends": -54.9763,
+          "cff": -29.9763,
+          "net_cash_change": 102.9743,
+          "ending_cash": 412.9743
+        },
+        {
+          "net_income": 262.9109,
+          "depreciation": 93.5091,
+          "delta_ar": -37.3498,
+          "delta_inventory": -30.7448,
+          "delta_ap": 29.408,
+          "cfo": 317.7335,
+          "capex": -213.8758,
+          "cfi": -213.8758,
+          "net_debt_change": 25.0,
+          "dividends": -65.7277,
+          "cff": -40.7277,
+          "net_cash_change": 63.1299,
+          "ending_cash": 476.1042
+        },
+        {
+          "net_income": 313.0041,
+          "depreciation": 104.944,
+          "delta_ar": -43.5892,
+          "delta_inventory": -35.8808,
+          "delta_ap": 34.3208,
+          "cfo": 372.7989,
+          "capex": -249.4641,
+          "cfi": -249.4641,
+          "net_debt_change": 25.0,
+          "dividends": -78.251,
+          "cff": -53.251,
+          "net_cash_change": 70.0837,
+          "ending_cash": 546.1879
+        },
+        {
+          "net_income": 371.4073,
+          "depreciation": 118.6734,
+          "delta_ar": -50.876,
+          "delta_inventory": -41.879,
+          "delta_ap": 40.0582,
+          "cfo": 437.3839,
+          "capex": -291.0017,
+          "cfi": -291.0017,
+          "net_debt_change": 25.0,
+          "dividends": -92.8518,
+          "cff": -67.8518,
+          "net_cash_change": 78.5303,
+          "ending_cash": 624.7182
+        }
+      ],
+      "kpis": [
+        {
+          "rev_yoy_pct": 0.0,
+          "gross_margin_pct": 30.0,
+          "ebitda_margin_pct": 15.2,
+          "net_margin_pct": 6.97,
+          "roe_pct": 13.15,
+          "debt_to_equity": 0.469,
+          "free_cash_flow": 113.856
+        },
+        {
+          "rev_yoy_pct": 16.62,
+          "gross_margin_pct": 32.0,
+          "ebitda_margin_pct": 18.5,
+          "net_margin_pct": 10.19,
+          "roe_pct": 19.21,
+          "debt_to_equity": 0.424,
+          "free_cash_flow": 132.9506
+        },
+        {
+          "rev_yoy_pct": 16.63,
+          "gross_margin_pct": 32.0,
+          "ebitda_margin_pct": 18.5,
+          "net_margin_pct": 10.45,
+          "roe_pct": 19.59,
+          "debt_to_equity": 0.38,
+          "free_cash_flow": 103.8577
+        },
+        {
+          "rev_yoy_pct": 16.64,
+          "gross_margin_pct": 32.0,
+          "ebitda_margin_pct": 18.5,
+          "net_margin_pct": 10.67,
+          "roe_pct": 19.85,
+          "debt_to_equity": 0.339,
+          "free_cash_flow": 123.3348
+        },
+        {
+          "rev_yoy_pct": 16.65,
+          "gross_margin_pct": 32.0,
+          "ebitda_margin_pct": 18.5,
+          "net_margin_pct": 10.85,
+          "roe_pct": 20.02,
+          "debt_to_equity": 0.302,
+          "free_cash_flow": 146.3822
+        }
+      ],
+      "audit": {
+        "bs_max_diff": 0.0001,
+        "cross_table_max_diff": 0.0001,
+        "status": "PASS"
+      }
+    },
+    "Macro_Stress": {
+      "company": "PT Nusantara Sejahtera Fiktif Tbk (NSFT)",
+      "currency": "IDR Billions",
+      "disclaimer": "100% synthetic demonstration data for engineering & portfolio showcase.",
+      "scenario": "Macro_Stress",
+      "description": "Slower consumer demand, input-cost inflation, tighter credit conditions, and higher working capital days.",
+      "params": {
+        "name": "Macro_Stress",
+        "description": "Slower consumer demand, input-cost inflation, tighter credit conditions, and higher working capital days.",
+        "volume_growth": 0.03,
+        "asp_mix_growth": 0.015,
+        "cogs_pct_rev": 0.725,
+        "opex_pct_rev": 0.16,
+        "depr_pct_beg_ppe": 0.095,
+        "capex_pct_rev": 0.045,
+        "cost_of_debt": 0.092,
+        "tax_rate": 0.22,
+        "dividend_payout": 0.2,
+        "ar_days": 48.0,
+        "inv_days": 60.0,
+        "ap_days": 36.0,
+        "annual_debt_draw_net": -40.0
+      },
+      "periods": [
+        "2025A",
+        "2026F",
+        "2027P",
+        "2028P",
+        "2029P"
+      ],
+      "regions": [
+        "Jabodetabek",
+        "Jawa Barat",
+        "Jawa Tengah",
+        "Jawa Timur",
+        "Luar Jawa"
+      ],
+      "regional_sales": {
+        "Jabodetabek": [
+          620.0,
+          641.886,
+          664.5446,
+          688.003,
+          712.2895
+        ],
+        "Jawa Barat": [
+          390.0,
+          409.7047,
+          430.405,
+          452.1512,
+          474.9961
+        ],
+        "Jawa Tengah": [
+          265.0,
+          277.0442,
+          289.6359,
+          302.7999,
+          316.5622
+        ],
+        "Jawa Timur": [
+          345.0,
+          362.4311,
+          380.7429,
+          399.9799,
+          420.1889
+        ],
+        "Luar Jawa": [
+          230.0,
+          246.2897,
+          263.7332,
+          282.4121,
+          302.4139
+        ]
+      },
+      "income_statement": [
+        {
+          "revenue": 1850.0,
+          "cogs": 1295.0,
+          "gross_profit": 555.0,
+          "opex": 273.8,
+          "ebitda": 281.2,
+          "depreciation": 80.0,
+          "ebit": 201.2,
+          "interest": 36.0,
+          "ebt": 165.2,
+          "tax": 36.344,
+          "net_income": 128.856
+        },
+        {
+          "revenue": 1937.3559,
+          "cogs": 1404.583,
+          "gross_profit": 532.7729,
+          "opex": 309.9769,
+          "ebitda": 222.7959,
+          "depreciation": 84.075,
+          "ebit": 138.7209,
+          "interest": 42.32,
+          "ebt": 96.4009,
+          "tax": 21.2082,
+          "net_income": 75.1927
+        },
+        {
+          "revenue": 2029.0616,
+          "cogs": 1471.0696,
+          "gross_profit": 557.9919,
+          "opex": 324.6499,
+          "ebitda": 233.3421,
+          "depreciation": 84.3701,
+          "ebit": 148.972,
+          "interest": 38.64,
+          "ebt": 110.332,
+          "tax": 24.273,
+          "net_income": 86.059
+        },
+        {
+          "revenue": 2125.3461,
+          "cogs": 1540.8759,
+          "gross_profit": 584.4702,
+          "opex": 340.0554,
+          "ebitda": 244.4148,
+          "depreciation": 85.0292,
+          "ebit": 159.3857,
+          "interest": 34.96,
+          "ebt": 124.4257,
+          "tax": 27.3736,
+          "net_income": 97.052
+        },
+        {
+          "revenue": 2226.4506,
+          "cogs": 1614.1767,
+          "gross_profit": 612.2739,
+          "opex": 356.2321,
+          "ebitda": 256.0418,
+          "depreciation": 86.0372,
+          "ebit": 170.0046,
+          "interest": 31.28,
+          "ebt": 138.7246,
+          "tax": 30.5194,
+          "net_income": 108.2052
+        }
+      ],
+      "balance_sheet": [
+        {
+          "cash": 310.0,
+          "ar": 215.0,
+          "inventory": 190.0,
+          "current_assets": 715.0,
+          "net_ppe": 885.0,
+          "total_assets": 1600.0,
+          "ap": 160.0,
+          "debt": 460.0,
+          "total_liabilities": 620.0,
+          "share_capital": 480.0,
+          "retained_earnings": 500.0,
+          "total_equity": 980.0,
+          "total_liab_and_equity": 1600.0,
+          "bs_check_diff": 0.0
+        },
+        {
+          "cash": 224.9165,
+          "ar": 254.7756,
+          "inventory": 230.8904,
+          "current_assets": 710.5824,
+          "net_ppe": 888.106,
+          "total_assets": 1598.6884,
+          "ap": 138.5342,
+          "debt": 420.0,
+          "total_liabilities": 558.5342,
+          "share_capital": 480.0,
+          "retained_earnings": 560.1542,
+          "total_equity": 1040.1542,
+          "total_liab_and_equity": 1598.6884,
+          "bs_check_diff": -0.0
+        },
+        {
+          "cash": 230.3944,
+          "ar": 266.8355,
+          "inventory": 241.8197,
+          "current_assets": 739.0496,
+          "net_ppe": 895.0437,
+          "total_assets": 1634.0933,
+          "ap": 145.0918,
+          "debt": 380.0,
+          "total_liabilities": 525.0918,
+          "share_capital": 480.0,
+          "retained_earnings": 629.0014,
+          "total_equity": 1109.0014,
+          "total_liab_and_equity": 1634.0932,
+          "bs_check_diff": 0.0001
+        },
+        {
+          "cash": 240.1725,
+          "ar": 279.4976,
+          "inventory": 253.2947,
+          "current_assets": 772.9648,
+          "net_ppe": 905.6551,
+          "total_assets": 1678.6199,
+          "ap": 151.9768,
+          "debt": 340.0,
+          "total_liabilities": 491.9768,
+          "share_capital": 480.0,
+          "retained_earnings": 706.643,
+          "total_equity": 1186.643,
+          "total_liab_and_equity": 1678.6198,
+          "bs_check_diff": 0.0001
+        },
+        {
+          "cash": 254.4679,
+          "ar": 292.7935,
+          "inventory": 265.3441,
+          "current_assets": 812.6056,
+          "net_ppe": 919.8081,
+          "total_assets": 1732.4137,
+          "ap": 159.2065,
+          "debt": 300.0,
+          "total_liabilities": 459.2065,
+          "share_capital": 480.0,
+          "retained_earnings": 793.2071,
+          "total_equity": 1273.2071,
+          "total_liab_and_equity": 1732.4136,
+          "bs_check_diff": 0.0001
+        }
+      ],
+      "cash_flow": [
+        {
+          "net_income": 128.856,
+          "depreciation": 80.0,
+          "delta_ar": 0.0,
+          "delta_inventory": 0.0,
+          "delta_ap": 0.0,
+          "cfo": 208.856,
+          "capex": -95.0,
+          "cfi": -95.0,
+          "net_debt_change": 0.0,
+          "dividends": -38.6568,
+          "cff": -38.6568,
+          "net_cash_change": 75.1992,
+          "ending_cash": 310.0
+        },
+        {
+          "net_income": 75.1927,
+          "depreciation": 84.075,
+          "delta_ar": -39.7756,
+          "delta_inventory": -40.8904,
+          "delta_ap": -21.4658,
+          "cfo": 57.136,
+          "capex": -87.181,
+          "cfi": -87.181,
+          "net_debt_change": -40.0,
+          "dividends": -15.0385,
+          "cff": -55.0385,
+          "net_cash_change": -85.0835,
+          "ending_cash": 224.9165
+        },
+        {
+          "net_income": 86.059,
+          "depreciation": 84.3701,
+          "delta_ar": -12.0599,
+          "delta_inventory": -10.9293,
+          "delta_ap": 6.5576,
+          "cfo": 153.9975,
+          "capex": -91.3078,
+          "cfi": -91.3078,
+          "net_debt_change": -40.0,
+          "dividends": -17.2118,
+          "cff": -57.2118,
+          "net_cash_change": 5.4779,
+          "ending_cash": 230.3944
+        },
+        {
+          "net_income": 97.052,
+          "depreciation": 85.0292,
+          "delta_ar": -12.6621,
+          "delta_inventory": -11.475,
+          "delta_ap": 6.885,
+          "cfo": 164.8291,
+          "capex": -95.6406,
+          "cfi": -95.6406,
+          "net_debt_change": -40.0,
+          "dividends": -19.4104,
+          "cff": -59.4104,
+          "net_cash_change": 9.7781,
+          "ending_cash": 240.1725
+        },
+        {
+          "net_income": 108.2052,
+          "depreciation": 86.0372,
+          "delta_ar": -13.2959,
+          "delta_inventory": -12.0494,
+          "delta_ap": 7.2297,
+          "cfo": 176.1268,
+          "capex": -100.1903,
+          "cfi": -100.1903,
+          "net_debt_change": -40.0,
+          "dividends": -21.641,
+          "cff": -61.641,
+          "net_cash_change": 14.2954,
+          "ending_cash": 254.4679
+        }
+      ],
+      "kpis": [
+        {
+          "rev_yoy_pct": 0.0,
+          "gross_margin_pct": 30.0,
+          "ebitda_margin_pct": 15.2,
+          "net_margin_pct": 6.97,
+          "roe_pct": 13.15,
+          "debt_to_equity": 0.469,
+          "free_cash_flow": 113.856
+        },
+        {
+          "rev_yoy_pct": 4.72,
+          "gross_margin_pct": 27.5,
+          "ebitda_margin_pct": 11.5,
+          "net_margin_pct": 3.88,
+          "roe_pct": 7.23,
+          "debt_to_equity": 0.404,
+          "free_cash_flow": -30.045
+        },
+        {
+          "rev_yoy_pct": 4.73,
+          "gross_margin_pct": 27.5,
+          "ebitda_margin_pct": 11.5,
+          "net_margin_pct": 4.24,
+          "roe_pct": 7.76,
+          "debt_to_equity": 0.343,
+          "free_cash_flow": 62.6897
+        },
+        {
+          "rev_yoy_pct": 4.75,
+          "gross_margin_pct": 27.5,
+          "ebitda_margin_pct": 11.5,
+          "net_margin_pct": 4.57,
+          "roe_pct": 8.18,
+          "debt_to_equity": 0.287,
+          "free_cash_flow": 69.1885
+        },
+        {
+          "rev_yoy_pct": 4.76,
+          "gross_margin_pct": 27.5,
+          "ebitda_margin_pct": 11.5,
+          "net_margin_pct": 4.86,
+          "roe_pct": 8.5,
+          "debt_to_equity": 0.236,
+          "free_cash_flow": 75.9365
+        }
+      ],
+      "audit": {
+        "bs_max_diff": 0.0001,
+        "cross_table_max_diff": 0.0002,
+        "status": "PASS"
+      }
+    }
+  },
+  "bridges_2027P": {
+    "Expansion_Upside": [
+      {
+        "metric": "Revenue (IDR B)",
+        "base": 2295.709,
+        "scenario": 2516.186,
+        "delta": 220.477,
+        "delta_pct": 9.6,
+        "unit": "B"
+      },
+      {
+        "metric": "EBITDA (IDR B)",
+        "base": 367.313,
+        "scenario": 465.494,
+        "delta": 98.181,
+        "delta_pct": 26.73,
+        "unit": "B"
+      },
+      {
+        "metric": "EBITDA Margin (%)",
+        "base": 16.0,
+        "scenario": 18.5,
+        "delta": 2.5,
+        "delta_pct": null,
+        "unit": "pp"
+      },
+      {
+        "metric": "Net Income (IDR B)",
+        "base": 191.49,
+        "scenario": 262.911,
+        "delta": 71.421,
+        "delta_pct": 37.3,
+        "unit": "B"
+      },
+      {
+        "metric": "Free Cash Flow (IDR B)",
+        "base": 101.752,
+        "scenario": 103.858,
+        "delta": 2.105,
+        "delta_pct": 2.07,
+        "unit": "B"
+      },
+      {
+        "metric": "Ending Cash (IDR B)",
+        "base": 367.491,
+        "scenario": 476.104,
+        "delta": 108.613,
+        "delta_pct": 29.56,
+        "unit": "B"
+      },
+      {
+        "metric": "ROE (%)",
+        "base": 15.58,
+        "scenario": 19.59,
+        "delta": 4.01,
+        "delta_pct": null,
+        "unit": "pp"
+      },
+      {
+        "metric": "Debt / Equity (x)",
+        "base": 0.342,
+        "scenario": 0.38,
+        "delta": 0.038,
+        "delta_pct": null,
+        "unit": "x"
+      }
+    ],
+    "Macro_Stress": [
+      {
+        "metric": "Revenue (IDR B)",
+        "base": 2295.709,
+        "scenario": 2029.062,
+        "delta": -266.647,
+        "delta_pct": -11.62,
+        "unit": "B"
+      },
+      {
+        "metric": "EBITDA (IDR B)",
+        "base": 367.313,
+        "scenario": 233.342,
+        "delta": -133.971,
+        "delta_pct": -36.47,
+        "unit": "B"
+      },
+      {
+        "metric": "EBITDA Margin (%)",
+        "base": 16.0,
+        "scenario": 11.5,
+        "delta": -4.5,
+        "delta_pct": null,
+        "unit": "pp"
+      },
+      {
+        "metric": "Net Income (IDR B)",
+        "base": 191.49,
+        "scenario": 86.059,
+        "delta": -105.431,
+        "delta_pct": -55.06,
+        "unit": "B"
+      },
+      {
+        "metric": "Free Cash Flow (IDR B)",
+        "base": 101.752,
+        "scenario": 62.69,
+        "delta": -39.063,
+        "delta_pct": -38.39,
+        "unit": "B"
+      },
+      {
+        "metric": "Ending Cash (IDR B)",
+        "base": 367.491,
+        "scenario": 230.394,
+        "delta": -137.097,
+        "delta_pct": -37.31,
+        "unit": "B"
+      },
+      {
+        "metric": "ROE (%)",
+        "base": 15.58,
+        "scenario": 7.76,
+        "delta": -7.82,
+        "delta_pct": null,
+        "unit": "pp"
+      },
+      {
+        "metric": "Debt / Equity (x)",
+        "base": 0.342,
+        "scenario": 0.343,
+        "delta": 0.001,
+        "delta_pct": null,
+        "unit": "x"
+      }
+    ]
+  }
+}

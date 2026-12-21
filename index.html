@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="0; url=web/boardroom_simulator.html">
+  <title>FP&amp;A Autopilot Demo — Live Interactive Simulator</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111b2e;
+      --border: #243552;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --teal: #14b8a6;
+      --blue: #3b82f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, #0b1220 58%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5eead4;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 24px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
+    p { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    a.btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    a.btn-primary { background: var(--teal); color: #052e2b; }
+    a.btn-secondary {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid #60a5fa;
+      color: #dbeafe;
+    }
+    a.btn:hover { opacity: 0.9; }
+    .note { margin-top: 20px; font-size: 12px; color: #64748b; margin-bottom: 0; }
+  </style>
+  <script>
+    window.location.replace("web/boardroom_simulator.html");
+  </script>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">100% Synthetic Clean-Room Showcase</div>
+    <h1>FP&amp;A Autopilot Demo</h1>
+    <p>Opening the interactive 6-lever CFO Boardroom Simulator with live 3-statement recalculation and Balance Sheet tie-out verification.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="web/boardroom_simulator.html">Open Boardroom Simulator</a>
+      <a class="btn btn-secondary" href="output/NSFT_Executive_Plan_2027.html">View Executive Plan HTML</a>
+    </div>
+    <p class="note">Fictional company (NSFT) • Zero server or external dependencies.</p>
+  </main>
+</body>
+</html>
