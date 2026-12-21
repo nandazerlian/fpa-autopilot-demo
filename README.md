@@ -4,7 +4,7 @@
 
 A **100% synthetic, clean-room engineering showcase** demonstrating how Finance & Corporate Planning teams can automate multi-tab Excel reporting into audited, executive-ready Word/PDF plans and interactive scenario simulators — **without Excel COM lock-in**.
 
-> **Live Interactive Demo:** [https://begalborsky-ux.github.io/fpa-autopilot-demo/](https://begalborsky-ux.github.io/fpa-autopilot-demo/) (launches `web/boardroom_simulator.html` — zero server, zero external CDN). Also view the generated [Executive Plan HTML](output/NSFT_Executive_Plan_2027.html).
+> **Live Interactive Demo:** [https://nandazerlian.github.io/fpa-autopilot-demo/](https://nandazerlian.github.io/fpa-autopilot-demo/) (launches `web/boardroom_simulator.html` — zero server, zero external CDN). Also view the generated [Executive Plan HTML](output/NSFT_Executive_Plan_2027.html).
 
 > **Disclaimer:** *PT Nusantara Sejahtera Fiktif Tbk (NSFT)* is a completely fictional company. All numbers, regions, and scenarios are synthetically generated for portfolio & educational purposes.
 
